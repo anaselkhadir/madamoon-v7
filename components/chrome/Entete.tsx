@@ -262,7 +262,21 @@ export default function Entete() {
    * retiré celle des adresses.
    */
   const OUVERTURES = ["/robes/", "/coupes/", "/morphologies/", "/createurs/"];
-  const surPhoto = cheminFr === "/" || OUVERTURES.some((p) => cheminFr.startsWith(p));
+  /* Les pages de style et de matière ne s'ouvrent sur une photographie
+   * qu'à l'ordinateur : au téléphone, elles commencent sur papier. */
+  const OUVERTURES_ORDI = ["/styles/", "/matieres/"];
+  const [ordi, setOrdi] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const suivre = () => setOrdi(mq.matches);
+    suivre();
+    mq.addEventListener("change", suivre);
+    return () => mq.removeEventListener("change", suivre);
+  }, []);
+  const surPhoto =
+    cheminFr === "/" ||
+    OUVERTURES.some((p) => cheminFr.startsWith(p)) ||
+    (ordi && OUVERTURES_ORDI.some((p) => cheminFr.startsWith(p)));
   const surImage = surPhoto && !pose && !ouvert && !mega;
 
   useEffect(() => {

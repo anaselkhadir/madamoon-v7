@@ -6,6 +6,7 @@ export const dynamic = "force-static";
 import { CREATEURS, MORPHOLOGIES, ROBES, SITE_URL } from "@/lib/madamoon";
 import { COUPES } from "@/lib/coupes";
 import { versLangue } from "@/lib/langue";
+import { PAGES_FAMILLES, adresseFamille } from "@/lib/familles";
 import { execFileSync } from "node:child_process";
 
 /*
@@ -80,6 +81,8 @@ const SOURCES: [string, string][] = [
   ["/faq", "lib/madamoon.ts"],
   ["/coupes", "lib/coupes.ts"],
   ["/morphologies", "lib/morphologies.ts"],
+  ["/styles", "lib/familles.ts"],
+  ["/matieres", "lib/familles.ts"],
 ];
 
 function dateDe(adresseFr: string): Date | undefined {
@@ -121,9 +124,21 @@ function entree(adresseFr: string, priority: number) {
   ];
 }
 
+/* Une page qui n'existe qu'en français : une seule entrée, sans
+ * « hreflang » vers un anglais qui n'est pas écrit. */
+function entreeFr(adresseFr: string, priority: number) {
+  return {
+    url: `${SITE_URL}${adresseFr}/`,
+    lastModified: dateDe(adresseFr),
+    changeFrequency: "monthly" as const,
+    priority,
+  };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...PAGES.flatMap((p) => entree(p, p === "" ? 1 : 0.8)),
+    ...PAGES_FAMILLES.map((p) => entreeFr(adresseFamille(p), 0.8)),
     ...CREATEURS.flatMap((c) => entree(`/createurs/${c.slug}`, 0.7)),
     ...COUPES.flatMap((s) => entree(`/coupes/${s.ancre}`, 0.7)),
     ...MORPHOLOGIES.flatMap((m) => entree(`/morphologies/${m.lettre.toLowerCase()}`, 0.7)),
