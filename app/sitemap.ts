@@ -7,6 +7,7 @@ import { CREATEURS, MORPHOLOGIES, ROBES, SITE_URL } from "@/lib/madamoon";
 import { COUPES } from "@/lib/coupes";
 import { versLangue } from "@/lib/langue";
 import { PAGES_FAMILLES, adresseFamille } from "@/lib/familles";
+import { GUIDES } from "@/lib/guides";
 import { execFileSync } from "node:child_process";
 
 /*
@@ -83,6 +84,8 @@ const SOURCES: [string, string][] = [
   ["/morphologies", "lib/morphologies.ts"],
   ["/styles", "lib/familles.ts"],
   ["/matieres", "lib/familles.ts"],
+  ["/details", "lib/familles.ts"],
+  ["/guides", "lib/guides.ts"],
 ];
 
 function dateDe(adresseFr: string): Date | undefined {
@@ -139,6 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...PAGES.flatMap((p) => entree(p, p === "" ? 1 : 0.8)),
     ...PAGES_FAMILLES.map((p) => entreeFr(adresseFamille(p), 0.8)),
+    ...GUIDES.map((g) => entreeFr(`/guides/${g.slug}`, 0.7)),
     ...CREATEURS.flatMap((c) => entree(`/createurs/${c.slug}`, 0.7)),
     ...COUPES.flatMap((s) => entree(`/coupes/${s.ancre}`, 0.7)),
     ...MORPHOLOGIES.flatMap((m) => entree(`/morphologies/${m.lettre.toLowerCase()}`, 0.7)),

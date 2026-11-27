@@ -262,9 +262,9 @@ export default function Entete() {
    * retiré celle des adresses.
    */
   const OUVERTURES = ["/robes/", "/coupes/", "/morphologies/", "/createurs/"];
-  /* Les pages de style et de matière ne s'ouvrent sur une photographie
+  /* Les pages de style, de matière et de détail ne s'ouvrent sur une photographie
    * qu'à l'ordinateur : au téléphone, elles commencent sur papier. */
-  const OUVERTURES_ORDI = ["/styles/", "/matieres/"];
+  const OUVERTURES_ORDI = ["/styles/", "/matieres/", "/details/"];
   const [ordi, setOrdi] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");

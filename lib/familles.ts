@@ -3,21 +3,23 @@ import type { Lettre } from "@/lib/madamoon";
 import { MAISON } from "@/lib/madamoon";
 
 /*
- * Les pages transversales du catalogue : un style, une matière.
+ * Les pages transversales du catalogue : un style, une matière, un détail.
  *
  * Elles ne sont pas des coupes : la dentelle traverse les sirènes comme
  * les trapèzes. Chacune a donc sa propre adresse — /styles/boheme,
- * /matieres/dentelle — et sa mise en page (« PageFamille »).
+ * /matieres/dentelle, /details/bustier — et sa mise en page
+ * (« PageFamille »).
  *
  * En ligne depuis le 26 novembre 2026 : les deux pages relues par la
  * maison, la bohème et la dentelle, recopiées à la lettre du projet V8.
- * Les autres suivront, une fois relues à leur tour.
+ * Le bustier les a rejointes le 27 novembre, relu lui aussi. Les autres
+ * suivront, une fois relues à leur tour.
  *
  * Rien n'y est inventé : une robe n'est rangée dans une page que si sa
  * fiche le dit (sa ligne, son regard, ses morphologies).
  */
 
-export type Famille = "styles" | "matieres";
+export type Famille = "styles" | "matieres" | "details";
 
 /* Le contenu d'une page : ses robes, ses deux colonnes, la robe d'à
  * côté, les silhouettes, les questions, la fin. */
@@ -57,12 +59,16 @@ export type PageFamille = {
    * ce que montre l'image, sans nommer de robe : ce film n'est pas celui
    * d'un modèle du catalogue. */
   film?: { src: string; affiche: NomScene; alt: string };
-  style: Style;
+  /* « pourQui » est facultatif : le bustier n'a pas de section sur les
+   * morphologies, à la demande de la maison (27 nov. 2026) — la poitrine
+   * et bien d'autres paramètres comptent plus que la lettre. */
+  style: Omit<Style, "pourQui"> & { pourQui?: Style["pourQui"] };
 };
 
 export const FAMILLES: Record<Famille, { segment: string; label: string }> = {
   styles: { segment: "styles", label: "Styles" },
   matieres: { segment: "matieres", label: "Matières" },
+  details: { segment: "details", label: "Détails" },
 };
 
 const ADRESSE = MAISON.adresse;
@@ -301,6 +307,150 @@ export const PAGES_FAMILLES: PageFamille[] = [
       },
       fin: {
         titre: "Essayer une robe en dentelle en showroom",
+        texte: `${ADRESSE}, Paris 10ᵉ, sur rendez-vous.`,
+      },
+    },
+  },
+
+  /* ————————————————————————————————————————————— bustier ————— */
+  {
+    famille: "details",
+    slug: "bustier",
+    titre: "Robe de mariée bustier à Paris",
+    description:
+      "Robe de mariée bustier à Paris : décolleté cœur, corset, bretelles amovibles. Sheridan, Finell, Fortune, Charlotte… au showroom MADAMOON, Paris 10e.",
+    note: "Le buste dessiné, les épaules libres",
+    chapo:
+      "Une robe de mariée bustier tient sans bretelles : tout repose sur le corsage, baleiné ou structuré, qui dessine le buste et marque la taille. Décolleté cœur, droit ou en V, sur une sirène, une princesse ou une trapèze — parfois avec de fines bretelles amovibles, pour changer d'allure au fil de la journée. Toutes s'essaient au showroom MADAMOON, dans le 10ᵉ, à Paris.",
+    /* Pas de morphologies ici : voir « pourQui », plus bas. */
+    morphos: { premieres: [], secondes: [] },
+    style: {
+      voirLaCoupe: "Toutes les robes",
+      robes: {
+        titre: "Nos robes de mariée bustier",
+        liste: [
+          {
+            slug: "sheridan",
+            texte:
+              "Une sirène sans bretelles au décolleté cœur pointu, en satin mat et dentelle florale, avec sa cape assortie pour la cérémonie.",
+          },
+          {
+            slug: "finell",
+            texte:
+              "Un bustier cœur en satin, sculpté, sur une jupe trapèze : « un décolleté inoubliable ».",
+          },
+          {
+            slug: "fortune",
+            texte:
+              "Notre robe de mariée bustier trapèze, en crêpe stretch et organza satin : élégante, intemporelle.",
+          },
+          {
+            slug: "charlotte",
+            texte:
+              "Une robe bustier au décolleté en cœur, corset en taille basque et dentelle Caterina. Le rêve de la mariée romantique, en princesse ou en trapèze.",
+          },
+          {
+            slug: "guinevere",
+            texte:
+              "Une princesse bustier en jacquard floral : un corset au décolleté cœur plongeant et pointu, une taille basque, une longue traîne — et des poches.",
+          },
+          {
+            slug: "hayes",
+            texte:
+              "Un bustier à l'encolure cœur revisitée, aux lignes épurées, en satin mat et dentelle, sur une jupe princesse ou trapèze.",
+          },
+          {
+            slug: "oksana",
+            texte:
+              "Une sirène en dentelle de Chantilly, corset basque en pointe et décolleté cœur pointu. Ses bretelles perlées sont amovibles : elle se porte aussi en bustier.",
+          },
+          {
+            slug: "sienna",
+            texte:
+              "Un bustier au décolleté en cœur subtilement revisité et une jupe ample en dentelle, en princesse ou en trapèze.",
+          },
+          {
+            slug: "meredith",
+            texte:
+              "Décolleté en cœur et dentelle en relief : une sirène féminine et romantique, qui sublime le buste.",
+          },
+        ],
+      },
+      colonnes: [
+        {
+          titre: "Bustier, corset, décolleté cœur : les mots",
+          texte:
+            "Le bustier, c'est la robe sans bretelles. Le corset, le corsage structuré qui la tient : baleiné, lacé, ou à taille basque en pointe, comme sur Oksana et Guinevere. Le décolleté cœur dessine deux arrondis sur le buste ; le décolleté droit, celui d'Enid ou de Nirali, coupe net.",
+        },
+        {
+          titre: "Comment tient une robe de mariée bustier ?",
+          texte:
+            "Par le corsage et non par les épaules : des baleines, une doublure ajustée, parfois un laçage dans le dos. C'est pourquoi la confection à vos mesures compte plus encore sur un bustier que sur une robe à manches — et pourquoi, au dernier essayage, nous vous demandons de lever les bras, et de danser.",
+        },
+        {
+          titre: "Bretelles amovibles : deux robes en une",
+          texte:
+            "Plusieurs de nos robes se portent avec ou sans bretelles : Oksana, Addison et Tessa ont des bretelles amovibles. De fines bretelles pour la cérémonie, un bustier pour la soirée — sans changer de robe.",
+        },
+        {
+          titre: "Col carré, col en V, col en cœur, épaules dénudées",
+          texte:
+            "Le bustier ne vous tente pas ? Regardez nos autres encolures : le col carré de Dolores, de Clover et de River ; les épaules dénudées, ou décolleté Bardot, de Hera, Dove, Kensington et Trinity ; le col montant de Chastity. Pensez aussi au col en V, qui dessine une pointe sur le décolleté, et au col en cœur, les arrondis du bustier portés cette fois avec des bretelles ou des manches.",
+        },
+      ],
+      echo: {
+        titre: "Le col carré, l'autre géométrie",
+        texte:
+          "Pour un décolleté net sans bustier, Dolores — tulle, dentelle et perles — porte une encolure carrée qui flatte le buste, et un dos transparent en dentelle, orné de boutons. Trapèze ou princesse, elle s'essaie volontiers aux côtés de nos robes bustier.",
+        robe: "dolores",
+        voir: "Voir Dolores",
+      },
+      /* Pas de section « À qui elle va » : il n'y a pas de notion de
+       * morphologie sur le bustier (Mouna, 27 nov. 2026). */
+      questions: {
+        titre: "Les questions",
+        liste: [
+          {
+            q: "Une robe de mariée bustier tient-elle toute la journée ?",
+            r: "Oui, dès lors qu'elle est faite à vos mesures : c'est le corsage qui la tient. Chaque robe est confectionnée selon vos mensurations, puis ajustée aux retouches, et l'essayage final vérifie l'aisance — lever les bras, s'asseoir, danser.",
+          },
+          {
+            q: "Quelle lingerie sous une robe de mariée bustier ?",
+            r: "Un corsage structuré se porte souvent sans soutien-gorge.",
+          },
+          {
+            q: "Une robe bustier a-t-elle toujours un corset ?",
+            r: "Un corsage qui tient, toujours — baleiné, doublé, parfois lacé. On parle de corset quand il est structuré, comme sur Guinevere ou Oksana. Les robes dont le corset fait tout le style — lacé, transparent, perlé, avec ou sans bretelles — ont leur propre page.",
+          },
+          {
+            q: "Quelle robe bustier pour un mariage, et quel décolleté ?",
+            r: "Pour un mariage, la robe bustier se choisit par son décolleté. Le bustier cœur dessine deux arrondis sur le buste ; le bustier droit trace une ligne horizontale, nette ; le bustier en pointe creuse le cœur en V, au milieu du décolleté. Blanche ou ivoire ? Les coloris de chaque modèle se découvrent au showroom.",
+          },
+          {
+            q: "Où essayer une robe de mariée bustier à Paris ?",
+            r: `Au showroom MADAMOON, ${ADRESSE}, dans le 10ᵉ arrondissement, sur rendez-vous. Le showroom est privatisé pour vous pendant une heure : le temps de comparer un décolleté cœur, un décolleté droit et un col carré.`,
+          },
+          {
+            q: "Quelle robe bustier pour un mariage civil ?",
+            r: "Pour un mariage civil, c'est le style de la robe qui doit s'accorder au moment, bien plus que son encolure. Bustier en cœur, droit, rond ou asymétrique : le décolleté apporte peu ; une robe simple, à l'allure juste pour la mairie, fait l'essentiel. Le reste se décide à l'essayage.",
+          },
+          {
+            q: "Bustier à strass, en dentelle, drapé ou brodé : lequel choisir ?",
+            r: "Strass et paillettes : Carrie. Haut en dentelle : Fancy. Bustier drapé : Milan, drapée au buste. Brodé : Maribel. Brillant ou fleuri, porté avec un voile, blanc ou ivoire : tout cela s'essaie au showroom.",
+          },
+          {
+            q: "Une robe bustier convient-elle à toutes les silhouettes ?",
+            r: "Grande taille ou petite, femme ronde ou mince : un bustier tient par sa coupe, et la vôtre est faite à vos mesures.",
+          },
+          {
+            q: "Existe-t-il un bustier à col montant, mao ou cache-cœur ?",
+            r: "Un bustier, par définition, n'a pas de col. Encolure américaine, col mao, col roulé, col officier, cache-cœur croisé : aucun ne figure dans notre sélection.",
+          },
+        ],
+        toutes: "Tous les guides",
+      },
+      fin: {
+        titre: "Essayer une robe de mariée bustier en showroom",
         texte: `${ADRESSE}, Paris 10ᵉ, sur rendez-vous.`,
       },
     },
