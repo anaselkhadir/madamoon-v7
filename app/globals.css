@@ -1757,6 +1757,17 @@ html[data-ouverture]::before {
   }
 }
 
+/* La photographie telle quelle, à la demande de la maison (12 nov.
+ * 2026), sur ordinateur comme au doigt : ni sépia, ni vignettage, ni
+ * développement. Les règles ci-dessus restent pour mémoire. */
+.salon-developpee {
+  filter: none;
+}
+.salon-image::after,
+.salon-ancienne {
+  display: none;
+}
+
 /* Le texte des créateurs, à côté de la carte rouge, et ceux des coupes
  * et des morphologies : un cran plus petit sur ordinateur, à la demande
  * de la maison, pour ne pas lutter avec les images. « .texte » est hors couche : un utilitaire ne l'emporterait
