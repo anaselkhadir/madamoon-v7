@@ -16,7 +16,6 @@ import {
   createurNom,
   createurNote,
   createurOrigine,
-  robeLigne,
 } from "@/lib/contenu";
 import { versLangue, type Langue } from "@/lib/langue";
 import { t } from "@/lib/textes";
@@ -71,13 +70,21 @@ export default async function PageMaison({
     url: `${SITE_URL}${versLangue(`/createurs/${createur.slug}`, langue)}/`,
     about: { "@type": "Brand", name: nomMaison },
     isPartOf: { "@type": "WebSite", name: MAISON.nom, url: SITE_URL },
-    hasPart: robes.map((r) => ({
-      "@type": "Product",
-      name: langue === "fr" ? `Robe de mariée ${r.nom}` : `${r.nom} wedding dress`,
-      description: robeLigne(r, langue),
-      url: `${SITE_URL}${versLangue(`/robes/${r.slug}`, langue)}/`,
-      brand: { "@type": "Brand", name: nomMaison },
-    })),
+    /* Une liste d'adresses, et non une liste de « Product ». Google lit
+     * chaque « Product » comme un extrait de produit, et le refuse sans
+     * offre, avis ou note : une page de liste n'en porte pas. L'offre est
+     * sur la fiche de chaque robe, où elle est vraie ; ici, on dit
+     * seulement quelles fiches la page range, et dans quel ordre. */
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: robes.length,
+      itemListElement: robes.map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: langue === "fr" ? `Robe de mariée ${r.nom}` : `${r.nom} wedding dress`,
+        url: `${SITE_URL}${versLangue(`/robes/${r.slug}`, langue)}/`,
+      })),
+    },
   };
 
   return (

@@ -7,7 +7,6 @@ import { altRobe } from "@/lib/alt";
 import type { Langue } from "@/lib/langue";
 import { versLangue } from "@/lib/langue";
 import { t } from "@/lib/textes";
-import { robeLigne } from "@/lib/contenu";
 import { couverture } from "@/lib/couverture";
 import FilDAriane from "@/components/FilDAriane";
 
@@ -29,13 +28,21 @@ const liste = (langue: Langue) => ({
   "@type": "CollectionPage",
   name: t(langue).catalogue.nom,
   url: `${SITE_URL}${versLangue("/robes", langue)}/`,
-  hasPart: ROBES.map((r) => ({
-    "@type": "Product",
-    name: `${t(langue).pied.robeDeMariee} ${r.nom}`,
-    description: robeLigne(r, langue),
-    url: `${SITE_URL}${versLangue(`/robes/${r.slug}`, langue)}/`,
-    brand: r.createur ?? "MADAMOON",
-  })),
+  /* Une liste d'adresses, et non une liste de « Product ». Google lit
+   * chaque « Product » comme un extrait de produit, et le refuse sans
+   * offre, avis ou note : une page de liste n'en porte pas. L'offre est
+   * sur la fiche de chaque robe, où elle est vraie ; ici, on dit
+   * seulement quelles fiches la page range, et dans quel ordre. */
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: ROBES.length,
+    itemListElement: ROBES.map((r, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `${t(langue).pied.robeDeMariee} ${r.nom}`,
+      url: `${SITE_URL}${versLangue(`/robes/${r.slug}`, langue)}/`,
+    })),
+  },
 });
 
 export default function PageRobes({ langue }: { langue: Langue }) {

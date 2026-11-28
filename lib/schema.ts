@@ -119,12 +119,12 @@ export const MAISON_SCHEMA = {
    */
   priceRange: `À partir de ${MAISON.prixDepart}`,
   currenciesAccepted: "EUR",
+  /* L'offre porte son nom elle-même. Elle le tenait d'un « Product »
+   * posé dans « itemOffered » : Google y lisait un extrait de produit
+   * sans offre, avis ni note, et le signalait sur chaque page du site. */
   makesOffer: {
     "@type": "Offer",
-    itemOffered: {
-      "@type": "Product",
-      name: "Robe de mariée, confection sur mesure",
-    },
+    name: "Robe de mariée, confection sur mesure",
     priceSpecification: {
       "@type": "PriceSpecification",
       minPrice: PRIX_PLANCHER,
