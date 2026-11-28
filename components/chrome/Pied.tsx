@@ -28,7 +28,13 @@ import { coupeNom, createurNom, maison } from "@/lib/contenu";
  * anvslab.com prend la place de l'adresse d'aperçu. */
 const ANVSLAB = "https://anaselkhadir.github.io/anvslab/";
 
-export default function Pied() {
+export type LienFamille = {
+  famille: "styles" | "matieres" | "details";
+  href: string;
+  label: string;
+};
+
+export default function Pied({ familles = [] }: { familles?: LienFamille[] }) {
   const l = langueDe(usePathname() ?? "/");
   const L = t(l);
   const M = maison(l);
@@ -104,6 +110,50 @@ export default function Pied() {
           </AppelRendezvous>
         </div>
       </div>
+
+      {/*
+        * Par style, par matière, par détail : les pages transversales du
+        * catalogue, sous les coupes, les créateurs et le showroom, une
+        * colonne chacune. Les deux guides en ligne — le prix, l'essayage —
+        * se rangent sous les détails (28 novembre 2026) : sans ces liens,
+        * ces pages n'étaient reliées à rien d'autre qu'au plan du site.
+        *
+        * Sur ordinateur comme au doigt (demande de la maison) ; en
+        * français seulement : ces pages n'ont pas de version anglaise.
+        * Au doigt, elles s'empilent sous les autres colonnes, deux de
+        * front à partir de six cent quarante pixels.
+        */}
+      {l === "fr" && familles.length > 0 && (
+        <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+          {(
+            [
+              { titre: L.pied.parStyle, liens: familles.filter((f) => f.famille === "styles") },
+              { titre: L.pied.parMatiere, liens: familles.filter((f) => f.famille === "matieres") },
+              {
+                titre: L.pied.parDetail,
+                liens: [
+                  ...familles.filter((f) => f.famille === "details"),
+                  { famille: "details" as const, href: "/guides/prix-robe-de-mariee-paris", label: L.pied.prix },
+                  { famille: "details" as const, href: "/guides/essayage-robe-de-mariee", label: L.pied.essayage },
+                ],
+              },
+            ] as const
+          ).map((g, i) => (
+            <nav key={g.titre} aria-label={g.titre} className={i === 0 ? "lg:col-start-2" : undefined}>
+              <h2 className="legende">{g.titre}</h2>
+              <ul className="mt-4 flex flex-col gap-2">
+                {g.liens.map((f) => (
+                  <li key={f.href}>
+                    <Link href={f.href} className="texte souligne">
+                      {f.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      )}
 
       <div className="filet mt-12" />
       {/* Trois colonnes égales à partir de sept cent soixante-huit pixels :

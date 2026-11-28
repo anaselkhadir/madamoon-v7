@@ -12,6 +12,7 @@ import { MAISON_SCHEMA, siteSchema } from "@/lib/schema";
 import { BASE } from "@/lib/chemin";
 import type { Langue } from "@/lib/langue";
 import { t } from "@/lib/textes";
+import { PAGES_FAMILLES, adresseFamille } from "@/lib/familles";
 
 /*
  * Le gabarit, commun aux deux langues.
@@ -206,7 +207,16 @@ setTimeout(function(){d.removeAttribute("data-ouverture")},6000);
         </a>
         <Entete />
         <main id="contenu">{children}</main>
-        <Pied />
+        {/* Les pages par style, matière et détail, calculées ici : le pied
+          * de page est un composant client, et la table des familles n'a
+          * pas à voyager avec chaque page. */}
+        <Pied
+          familles={PAGES_FAMILLES.map((f) => ({
+            famille: f.famille,
+            href: adresseFamille(f),
+            label: f.titre.replace(" à Paris", ""),
+          }))}
+        />
         {/* Élise vit au gabarit : le bouton « Trouver ma robe » l'ouvre
           * depuis n'importe quelle page, et elle lit l'adresse courante
           * pour savoir de quelle maison partir. */}
