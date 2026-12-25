@@ -24,7 +24,15 @@ export type Famille = "styles" | "matieres" | "details";
 /* Le contenu d'une page : ses robes, ses deux colonnes, la robe d'à
  * côté, les silhouettes, les questions, la fin. */
 export type Style = {
-  robes: { titre: string; liste: { slug: string; texte: string }[] };
+  /* « intro » et « appel » : un texte d'ensemble sous le titre, à la place
+   * des descriptions robe par robe (réécriture du 7 décembre 2026). « dans » :
+   * le lien termine ce paragraphe au lieu de former le sien. */
+  robes: {
+    titre: string;
+    intro?: string[];
+    appel?: { texte: string; href: string; dans?: number };
+    liste: { slug: string; texte?: string }[];
+  };
   /* Deux paragraphes côte à côte. */
   colonnes: { titre: string; texte: string }[];
   /* Une robe d'une autre coupe, en écho. */
@@ -83,46 +91,30 @@ export const PAGES_FAMILLES: PageFamille[] = [
       "Robe de mariée bohème à Paris : mousseline, dentelle florale, manches légères. Hélène, Murielle, Calla, Mathilda et Mitra, au showroom MADAMOON, Paris 10e.",
     note: "Souple, légère, champêtre",
     chapo:
-      "Une robe de mariée bohème ne se pose pas : elle respire. Une mousseline qui suit vos pas, une dentelle florale, des manches si légères qu'on les devine à peine. Chez MADAMOON, cet esprit bohème chic s'essaie en toute intimité, dans notre showroom du 10ᵉ, à Paris.",
+      "Une robe de mariée bohème se reconnaît à son mouvement, à ses matières aériennes et à ses détails délicats. Dentelle florale, mousseline, manches légères ou lignes plus épurées : ces éléments composent l'univers bohème chic. Au showroom MADAMOON, à Paris 10ᵉ, nous vous aidons à explorer cet esprit et à vérifier les modèles pouvant être proposés.",
     coupe: { ancre: "fluide", label: "Voir les robes fluides" },
     morphos: { premieres: ["O", "V", "H", "8", "X"], secondes: ["A"] },
     style: {
       voirLaCoupe: "Voir les robes fluides",
       robes: {
         titre: "Nos robes de mariée bohèmes",
+        intro: [
+          "Certains modèles illustrent cet esprit par un corsage travaillé, des motifs floraux en relief et une jupe fluide. D'autres associent dentelle, décolleté en V et manches légères. Ces descriptions présentent des inspirations de coupe et de matière ;",
+        ],
+        appel: { texte: "consultez notre catalogue de robes de mariée pour trouver votre robe de mariée bohème.", href: "/robes", dans: 0 },
         liste: [
-          {
-            slug: "helene",
-            texte:
-              "Un corset de dentelle semé de petites perles et de fleurs en relief, puis une jupe en mousseline, délicate et légère. Le bohème chic, dans ce qu'il a de plus lumineux.",
-          },
-          {
-            slug: "murielle",
-            texte:
-              "Dentelle florale et mousseline, décolleté en V, manches illusion, une fente qui libère le pas : la robe de mariée bohème en dentelle, signée Monica Loretti.",
-          },
-          {
-            slug: "calla",
-            texte:
-              "Un tulle très souple et la délicate dentelle Highclare, un décolleté arrondi, un corsage structuré façon corset : une allure douce et aérienne, légère et naturelle.",
-          },
-          {
-            slug: "mathilda",
-            texte:
-              "Fluide et romantique, pensée pour la femme enceinte : des manches courtes, une silhouette douce, élégante et intemporelle, chez Monica Loretti.",
-          },
-          {
-            slug: "mitra",
-            texte:
-              "Une trapèze à taille basse, une dentelle Cassie appliquée à la main et de délicats rubans de velours : un look à la fois féerique et élégant.",
-          },
+          { slug: "helene" },
+          { slug: "murielle" },
+          { slug: "calla" },
+          { slug: "mathilda" },
+          { slug: "mitra" },
         ],
       },
       colonnes: [
         {
           titre: "Ce qui fait le bohème",
           texte:
-            "Tout ce qui bouge, tout ce qui respire : une dentelle florale, des manches légères ou transparentes, une traîne courte — ou pas de traîne du tout —, une coiffure souple. Votre robe doit pouvoir marcher dans l'herbe, et danser pieds nus.",
+            "Le style bohème repose sur une sensation de liberté : matières fluides, dentelle florale, manches aériennes et détails peu contraignants. Pour choisir une robe de mariée bohème, pensez aussi au lieu de réception, à la saison et à votre aisance lorsque vous marchez ou dansez.",
         },
         {
           titre: "Bohème chic ou champêtre ?",
@@ -207,7 +199,7 @@ export const PAGES_FAMILLES: PageFamille[] = [
       "Robe de mariée en dentelle à Paris : Chantilly, Alençon, Caterina. Oksana, Summer, Uma, Seraphina… à essayer au showroom MADAMOON, Paris 10e.",
     note: "Chantilly, Alençon, Caterina",
     chapo:
-      "De la plus fine Chantilly à la dentelle brodée à la main, aucune matière n'habille autant de nos robes. Votre robe de mariée en dentelle peut être une sirène comme Oksana ou Summer, une trapèze comme Charlotte, une princesse comme Seraphina : toutes s'essaient au showroom du 10ᵉ, à Paris, et se confectionnent à vos mesures.",
+      "La dentelle donne du relief et du caractère à une robe de mariée. Chantilly, Alençon, motifs floraux ou broderies : chaque type de dentelle possède son dessin, sa transparence et son tombé. Associée à une coupe sirène, trapèze ou princesse, elle crée des styles très différents. Chez MADAMOON, à Paris 10ᵉ, nous vous aidons à comparer les matières et les possibilités de confection selon votre projet.",
     morphos: { premieres: ["O", "A", "V", "H", "8", "X"], secondes: [] },
     /* Pas de film : celui du 18 novembre 2026, généré, a été retiré à la
      * demande de Mouna (25 nov.) — la dentelle y paraissait retouchée.
@@ -216,16 +208,21 @@ export const PAGES_FAMILLES: PageFamille[] = [
       voirLaCoupe: "Toutes les robes",
       robes: {
         titre: "Nos robes de mariée en dentelle",
+        intro: [
+          "Les exemples présentés illustrent plusieurs associations possibles : dentelle de Chantilly avec une ligne près du corps, dentelle d'Alençon et décolleté en V, ou encore dentelle sur une silhouette trapèze à manches longues. Les modèles et finitions visibles peuvent évoluer ;",
+          "La dentelle peut être utilisée sur toute la silhouette ou comme détail : dos illusion, manches, corsage, bordure ou empiècement. Une application partielle permet aussi de l'associer à une matière unie, comme le crêpe ou le satin mat.",
+        ],
+        appel: { texte: "réservez votre essayage privé MADAMOON pour découvrir toutes les possibilités de personnalisation.", href: "/rendez-vous", dans: 0 },
         liste: [
-          { slug: "oksana", texte: "Une sirène en dentelle de Chantilly, au corset basque en pointe. La dentelle dans ce qu'elle a de plus français." },
-          { slug: "summer", texte: "Une sirène en dentelle d'Alençon, décolleté en V et longue traîne : toute la beauté de la dentelle française, sur une silhouette féminine." },
-          { slug: "uma", texte: "Une sirène en dentelle au dos illusion, signée Watters Designs. Ici, la dentelle habille le dos autant que le devant." },
-          { slug: "pendant", texte: "Une trapèze en dentelle, col bateau et manches longues : la robe de mariée en dentelle à manches longues par excellence." },
-          { slug: "montana", texte: "Une sirène en satin mat, des manches longues en dentelle, un dos illusion. La dentelle en touche précieuse, sur une matière unie." },
-          { slug: "seraphina", texte: "Une princesse en dentelle brodée, dos nu et manches longues, chez Olya Mak." },
-          { slug: "murielle", texte: "Dentelle florale, décolleté plongeant, manches illusion et fente : la dentelle version bohème, chez Monica Loretti." },
-          { slug: "charlotte", texte: "Une robe bustier en dentelle Caterina, décolleté en cœur et corset en taille basque : le rêve de la mariée romantique. Elle existe aussi dans une version plus couvrante." },
-          { slug: "aster", texte: "Dentelle de Chantilly, satin et manches amovibles, sur une silhouette trapèze à la taille naturelle." },
+          { slug: "oksana" },
+          { slug: "summer" },
+          { slug: "uma" },
+          { slug: "pendant" },
+          { slug: "montana" },
+          { slug: "seraphina" },
+          { slug: "murielle" },
+          { slug: "charlotte" },
+          { slug: "aster" },
         ],
       },
       colonnes: [
@@ -321,59 +318,28 @@ export const PAGES_FAMILLES: PageFamille[] = [
       "Robe de mariée bustier à Paris : décolleté cœur, corset, bretelles amovibles. Sheridan, Finell, Fortune, Charlotte… au showroom MADAMOON, Paris 10e.",
     note: "Le buste dessiné, les épaules libres",
     chapo:
-      "Une robe de mariée bustier tient sans bretelles : tout repose sur le corsage, baleiné ou structuré, qui dessine le buste et marque la taille. Décolleté cœur, droit ou en V, sur une sirène, une princesse ou une trapèze — parfois avec de fines bretelles amovibles, pour changer d'allure au fil de la journée. Toutes s'essaient au showroom MADAMOON, dans le 10ᵉ, à Paris.",
+      "Le bustier se caractérise par un corsage structuré qui souligne le buste sans bretelles apparentes. Décolleté cœur, droit ou en V, baleines, taille basque ou finitions délicates : les détails varient selon les créations et peuvent être associés à une coupe sirène, princesse ou trapèze. Au showroom MADAMOON, à Paris 10ᵉ, nous vous conseillons sur le maintien, le confort et les possibilités selon les modèles disponibles dans nos collections.",
     /* Pas de morphologies ici : voir « pourQui », plus bas. */
     morphos: { premieres: [], secondes: [] },
     style: {
       voirLaCoupe: "Toutes les robes",
       robes: {
         titre: "Nos robes de mariée bustier",
+        intro: [
+          "Les exemples illustrent plusieurs interprétations du bustier : décolleté cœur associé au satin mat, corsage sculpté sur une jupe trapèze ou structure plus travaillée avec une taille marquée. Les détails varient selon les créations ; la disponibilité de chaque référence est à",
+          "Certains bustiers peuvent être complétés par des bretelles amovibles. Cette option permet de faire évoluer le rendu et le niveau de maintien ; elle dépend de la construction propre à chaque modèle.",
+        ],
+        appel: { texte: "vérifier dans notre catalogue de robes de mariée.", href: "/robes", dans: 0 },
         liste: [
-          {
-            slug: "sheridan",
-            texte:
-              "Une sirène sans bretelles au décolleté cœur pointu, en satin mat et dentelle florale, avec sa cape assortie pour la cérémonie.",
-          },
-          {
-            slug: "finell",
-            texte:
-              "Un bustier cœur en satin, sculpté, sur une jupe trapèze : « un décolleté inoubliable ».",
-          },
-          {
-            slug: "fortune",
-            texte:
-              "Notre robe de mariée bustier trapèze, en crêpe stretch et organza satin : élégante, intemporelle.",
-          },
-          {
-            slug: "charlotte",
-            texte:
-              "Une robe bustier au décolleté en cœur, corset en taille basque et dentelle Caterina. Le rêve de la mariée romantique, en princesse ou en trapèze.",
-          },
-          {
-            slug: "guinevere",
-            texte:
-              "Une princesse bustier en jacquard floral : un corset au décolleté cœur plongeant et pointu, une taille basque, une longue traîne — et des poches.",
-          },
-          {
-            slug: "hayes",
-            texte:
-              "Un bustier à l'encolure cœur revisitée, aux lignes épurées, en satin mat et dentelle, sur une jupe princesse ou trapèze.",
-          },
-          {
-            slug: "oksana",
-            texte:
-              "Une sirène en dentelle de Chantilly, corset basque en pointe et décolleté cœur pointu. Ses bretelles perlées sont amovibles : elle se porte aussi en bustier.",
-          },
-          {
-            slug: "sienna",
-            texte:
-              "Un bustier au décolleté en cœur subtilement revisité et une jupe ample en dentelle, en princesse ou en trapèze.",
-          },
-          {
-            slug: "meredith",
-            texte:
-              "Décolleté en cœur et dentelle en relief : une sirène féminine et romantique, qui sublime le buste.",
-          },
+          { slug: "sheridan" },
+          { slug: "finell" },
+          { slug: "fortune" },
+          { slug: "charlotte" },
+          { slug: "guinevere" },
+          { slug: "hayes" },
+          { slug: "oksana" },
+          { slug: "sienna" },
+          { slug: "meredith" },
         ],
       },
       colonnes: [

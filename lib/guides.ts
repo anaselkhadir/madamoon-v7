@@ -44,23 +44,23 @@ export const GUIDES: Guide[] = [
     chiffre: { avant: "À partir de", valeur: MAISON.prixDepart.replace(/\s*€$/, ""), apres: "euros" },
     titre: "Prix d'une robe de mariée à Paris",
     q: "Combien coûte une robe de mariée à Paris ?",
-    r: `Chez MADAMOON, les prix commencent à partir de ${MAISON.prixDepart} pour une confection sur mesure, retouches comprises. Le prix d'une robe de mariée dépend de la maison, de la matière et du travail de confection ; nous vous le donnons au showroom, modèle par modèle.`,
+    r: `Chez MADAMOON, les prix commencent à partir de ${MAISON.prixDepart} pour une confection sur mesure, retouches comprises. Le prix d'une robe de mariée dépend de sa maison de couture, de la matière et du travail de confection. Le prix de chaque robe vous est communiqué au showroom avant le début de l'essayage.`,
     description:
       "Prix d'une robe de mariée à Paris : à partir de 1 500 € sur mesure, retouches comprises, chez MADAMOON. Ce que le prix comprend, et ce qui le fait varier.",
     chapo:
-      "« Combien coûte une robe de mariée ? » C'est la première question que l'on nous pose, et elle mérite une réponse claire plutôt qu'une promesse de robe de mariée pas chère. Ce que le prix comprend chez MADAMOON, ce qui le fait varier d'un modèle à l'autre, la façon dont se passe le paiement : tout est dit ici, simplement.",
+      "Quel est le prix d'une robe de mariée à Paris ? Le budget dépend notamment de la matière, du niveau de détail, de la maison et du travail de confection. Ce guide présente les éléments qui influencent le tarif chez MADAMOON, ce qui est inclus dans une confection sur mesure et les questions à poser avant de confirmer votre projet.",
     sections: [
       {
         titre: "Ce que le prix comprend",
         texte: [
-          `La robe que vous choisissez au showroom est réalisée à l'atelier, selon vos mensurations, à partir de ${MAISON.prixDepart}. Les retouches sont comprises : nos couturières ajustent votre robe jusqu'au dernier essayage.`,
+          `Pour un projet de confection sur mesure, la robe est préparée selon vos propres mensurations. Les retouches prévues dans la prestation sont incluses. Et les étapes qui suivent le choix de votre robe vous sont expliquées avant le lancement.`,
           "L'essayage, lui, ne se paie pas : sur rendez-vous, le showroom est privatisé pour vous pendant une heure, et vous y venez accompagnée de qui vous voulez.",
         ],
       },
       {
         titre: "Ce qui fait varier le prix d'une robe de mariée",
         texte: [
-          "Trois choses, pour l'essentiel. La matière, d'abord : une dentelle de Chantilly ou d'Alençon, un satin de soie, un crêpe, un tulle brodé n'appellent pas le même travail. La maison, ensuite : Watters Designs, Casablanca Bridal, Olya Mak et Monica Loretti ont chacune leur gamme. Le modèle, enfin : un corset perlé à la main, une très grande traîne, des manches amovibles ou une surjupe détachable se retrouvent dans le prix de la confection.",
+          "Le prix d'une robe de mariée dépend d'abord des matières : dentelle de Chantilly ou d'Alençon, satin, crêpe ou tulle brodé ne demandent pas le même travail. Il varie aussi selon la maison, la complexité du patronage et les finitions : broderies, corset travaillé, traîne ou éléments amovibles peuvent influencer le devis.",
         ],
       },
       {
