@@ -24,11 +24,6 @@ export const ROBE_EN: Record<string, { ligne: string; regard: string }> = {
     regard:
       "A wedding dress where romance meets majesty. Its off-the-shoulder neckline delicately reveals the top of the bust, while its long lace sleeves bring a touch of sophistication and femininity.",
   },
-  "adularia": {
-    ligne: "Charmeuse sheath",
-    regard:
-      "Minimalist elegance with a resolutely modern air. Made in a delicate charmeuse, it follows the silhouette harmoniously while offering a fluid, sophisticated fall.",
-  },
   "trinity": {
     ligne: "In mikado or jacquard, off the shoulder",
     regard:

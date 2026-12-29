@@ -39,7 +39,7 @@ export const COUPES: Coupe[] = [
     vue: 1,
     ouverture: { robe: "addison", vue: 1 },
   },
-  { nom: "Fluide", ancre: "fluide", note: "Souple et légère", robe: "adularia", vue: 1 },
+  { nom: "Fluide", ancre: "fluide", note: "Souple et légère", robe: "ryle", vue: 3 },
   {
     nom: "Trapèze",
     ancre: "trapeze",

@@ -365,16 +365,6 @@ export const ROBES: Robe[] = [
     morphos: ["O", "A", "V", "H", "8", "X"],
   },
   {
-    slug: "adularia",
-    nom: "Adularia",
-    ligne: "Fluide en charmeuse",
-    categorie: "Fluide",
-    regard:
-      "L'élégance minimaliste avec une allure résolument moderne. Confectionnée dans une délicate étoffe charmeuse, elle épouse harmonieusement la silhouette tout en offrant un tombé fluide et sophistiqué.",
-    vues: 4,
-    createur: "Watters Designs",
-  },
-  {
     slug: "trinity",
     nom: "Trinity",
     ligne: "En mikado ou en jacquard, épaules dénudées",

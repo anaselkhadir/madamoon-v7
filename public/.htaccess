@@ -43,6 +43,11 @@ RedirectMatch 301 ^/votre-morphologie/?$ https://madamoon.fr/morphologies/
 RedirectMatch 301 ^/catalogue-des-robes/?$ https://madamoon.fr/robes/
 RedirectMatch 301 ^/prise-de-rendez-vous/?$ https://madamoon.fr/rendez-vous/
 
+# Robes retirées du catalogue à la demande de la maison : leur fiche mène à
+# la coupe, plutôt qu'à une page introuvable (Adularia, 29 décembre 2026).
+RedirectMatch 301 ^/robes/adularia/?$ https://madamoon.fr/coupes/fluide/
+RedirectMatch 301 ^/en/dresses/adularia/?$ https://madamoon.fr/en/silhouettes/sheath/
+
 # Les restes du WordPress : son administration, ses dossiers internes et
 # les adresses de son greffon de boutique. Elles n'existeront plus, mais
 # les robots les demanderont encore longtemps. On les renvoie à
