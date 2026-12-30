@@ -1,9 +1,11 @@
 import Link from "@/components/Lien";
+import Film from "@/components/media/Film";
 import Photo from "@/components/media/Photo";
 import Croquis from "@/components/morphologie/Croquis";
 import { CREATEURS, MORPHOLOGIES, ROBES } from "@/lib/madamoon";
 import { COUPES } from "@/lib/coupes";
-import { VIGNETTES_CREATEURS, vues, type Media } from "@/lib/medias";
+import { SCENES, VIGNETTES_CREATEURS, vues, type Media } from "@/lib/medias";
+import { FILMS } from "@/lib/films";
 import { coupeNom, createurNom, morphoNom } from "@/lib/contenu";
 import type { Langue } from "@/lib/langue";
 
@@ -23,22 +25,41 @@ import type { Langue } from "@/lib/langue";
  * coupe ajoutée au catalogue y paraît d'elle-même.
  *
  * Sur ordinateur seulement ; la barre n'a pas ces entrées au doigt.
+ *
+ * Les coupes passent en film, à la demande de la maison (30 décembre
+ * 2026) : chaque carte joue, muet et en boucle, le film d'une robe de sa
+ * coupe, son affiche tenant la place le temps qu'il arrive. Seuls les
+ * films que la maison possède : la fluide n'en a pas, sa carte garde sa
+ * photographie. La sirène prend Ariel et non Meredith, déjà au hero.
  */
+
+/* Le film de chaque coupe, par le nom de la coupe. */
+const FILM_DE_LA_COUPE: Record<string, string> = {
+  Sirène: "ariel",
+  Princesse: "seraphina",
+  Trapèze: "solana",
+  "Deux en un": "tessa",
+};
 
 type Carte = {
   href: string;
   nom: string;
   media?: Media;
+  film?: { src: string; affiche: Media };
   croquis?: string;
 };
 
 function cartes(groupe: string, l: Langue): Carte[] {
   if (groupe === "/coupes") {
-    return COUPES.map((c) => ({
-      href: `/coupes/${c.ancre}`,
-      nom: coupeNom(c, l),
-      media: vues(c.robe)[c.vue - 1],
-    }));
+    return COUPES.map((c) => {
+      const f = FILMS[FILM_DE_LA_COUPE[c.nom] ?? ""];
+      return {
+        href: `/coupes/${c.ancre}`,
+        nom: coupeNom(c, l),
+        media: vues(c.robe)[c.vue - 1],
+        film: f ? { src: f.src, affiche: SCENES[f.affiche] } : undefined,
+      };
+    });
   }
   if (groupe === "/morphologies") {
     return MORPHOLOGIES.map((m) => ({
@@ -91,14 +112,24 @@ export default function MegaCartes({ groupe, langue }: { groupe: string; langue:
             >
               {c.media && (
                 <>
-                  <Photo
-                    media={c.media}
-                    dossier="robes"
-                    alt=""
-                    sizes="18vw"
-                    position="center 30%"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] [transition-timing-function:var(--ease-doux)] group-hover:scale-[1.035]"
-                  />
+                  {c.film ? (
+                    <Film
+                      src={c.film.src}
+                      affiche={c.film.affiche}
+                      alt=""
+                      position="center 30%"
+                      className="absolute inset-0 h-full w-full transition-transform duration-[1.2s] [transition-timing-function:var(--ease-doux)] group-hover:scale-[1.035]"
+                    />
+                  ) : (
+                    <Photo
+                      media={c.media}
+                      dossier="robes"
+                      alt=""
+                      sizes="18vw"
+                      position="center 30%"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] [transition-timing-function:var(--ease-doux)] group-hover:scale-[1.035]"
+                    />
+                  )}
                   <span
                     aria-hidden="true"
                     className="absolute inset-0"
