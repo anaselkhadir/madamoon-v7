@@ -102,9 +102,12 @@ const tableGroupes = (l: Langue): Groupes => {
  * figuraient pas dans la répartition demandée, mais les retirer de la
  * barre irait contre la demande précédente de les y mettre, et elles ont
  * plus à voir avec les coupes qu'avec le showroom.
+ *
+ * « Robes de mariée » a quitté la barre à la demande de la maison
+ * (30 décembre 2026) : le catalogue reste à un clic, par le bouton
+ * « Toutes les robes » du hero et par le menu.
  */
 const tableGauche = (l: Langue) => [
-  { href: "/robes", label: t(l).barre.robes },
   { href: "/coupes", label: t(l).barre.coupes },
   { href: "/morphologies", label: t(l).barre.morphologies },
 ];
